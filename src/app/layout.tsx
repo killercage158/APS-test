@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { BottomBar } from "@/components/BottomBar";
 import "./globals.css";
 
 const maerskText = localFont({
@@ -57,6 +59,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Header />
         {children}
+        <Footer />
+        <BottomBar />
       </body>
     </html>
   );
