@@ -21,6 +21,15 @@ export function MaerskLogo(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function MegaphoneIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path fillRule="evenodd" d="M14.079 5.186A1 1 0 0 1 14.66 5H16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-1.34a1 1 0 0 1-.581-.186L7.339 15H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h4.34l6.739-4.814zM16 6h-1.34l-7 5H3v3h4.66l7 5H16V6z" clipRule="evenodd" />
+      <path fillRule="evenodd" d="M8 10.5v4H7v-4h1zM16.725 9.053l1.723.862a1 1 0 0 1 .553.894v3.382a1 1 0 0 1-.553.894l-1.723.862-.448-.894 1.724-.862v-3.382l-1.724-.862.448-.894zM23 13h-3v-1h3v1zM21.646 17.354l-2-2 .707-.707 2 2-.707.707zM22.354 8.354l-2 2-.707-.708 2-2 .707.708zM6.008 20.089l-1-5.5.984-.179 1 5.5-.984.179z" clipRule="evenodd" />
+    </svg>
+  );
+}
+
 export function PinsIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" {...props}>
