@@ -1,0 +1,20 @@
+{
+  "short_name": "Maersk",
+  "name": "Maersk.com",
+  "icons": [
+    {
+      "src": "/seo/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/seo/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#003e5e",
+  "display": "standalone",
+  "theme_color": "#003e5e"
+}
