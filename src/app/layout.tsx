@@ -28,6 +28,7 @@ const maerskHeadline = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.URL || process.env.DEPLOY_PRIME_URL || "http://localhost:3000"),
   title: "Maersk | Integrated Container Logistics & Supply Chain Services",
   description:
     "Move your cargo inland via road, rail, or barge – efficiently connecting ports to your inland destinations in 130+ countries.",
