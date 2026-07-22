@@ -15,7 +15,7 @@ export const vi: Dictionary = {
       services: "Dịch vụ",
       company: "Công ty",
     },
-    askMaersk: "Hỏi Maersk",
+    askMaersk: "Hỏi APS",
     notifications: "Thông báo",
     support: "Hỗ trợ",
     contactUs: "Liên hệ",

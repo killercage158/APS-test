@@ -15,7 +15,7 @@ export const en: Dictionary = {
       services: "Services",
       company: "Company",
     },
-    askMaersk: "Ask Maersk",
+    askMaersk: "Ask APS",
     notifications: "Notifications",
     support: "Support",
     contactUs: "Contact Us",

@@ -41,7 +41,7 @@ const vietnamese = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.URL || process.env.DEPLOY_PRIME_URL || "http://localhost:3000"),
-  title: "Maersk | Integrated Container Logistics & Supply Chain Services",
+  title: "APS Group | Integrated Container Logistics & Supply Chain Services",
   description:
     "Move your cargo inland via road, rail, or barge – efficiently connecting ports to your inland destinations in 130+ countries.",
   icons: {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   manifest: "/seo/manifest.json",
   openGraph: {
-    title: "Home",
+    title: "APS Group",
     description: "Integrated logistics company and global leader in container shipping.",
     images: ["/seo/og-image.png"],
   },
