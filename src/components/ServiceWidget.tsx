@@ -15,7 +15,7 @@ export function ServiceWidget() {
   const [value, setValue] = useState("");
 
   return (
-    <div className="relative z-20 mx-auto -mt-28 md:-mt-32 max-w-[1150px] rounded-2xl bg-white px-6 md:px-8 pt-2 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+    <div className="relative z-20 mx-auto -mt-8 md:-mt-32 max-w-[1150px] rounded-2xl bg-white px-6 md:px-8 pt-2 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
       <div className="flex gap-6 border-b border-[#d4d4d4]">
         {TAB_IDS.map((id) => {
           const Icon = TAB_ICONS[id];
