@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, Globe, Bell, HelpCircle, MessageSquare, ChevronDown, User } from "lucide-react";
+import { Sparkles, Globe, Bell, HelpCircle, MessageSquare, ChevronDown, User, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
 import { useTranslation } from "@/lib/use-translation";
@@ -15,6 +15,7 @@ export function Header() {
   const t = useTranslation();
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const PRIMARY_LINKS = [
     { label: t.header.nav.prices, href: "/prices-and-quotes" },
@@ -52,7 +53,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-transform duration-300",
+        "fixed inset-x-0 top-0 z-[450] transition-transform duration-300",
         hidden && "-translate-y-full"
       )}
     >
@@ -76,7 +77,7 @@ export function Header() {
         )}
       >
         {/* Secondary/utility row */}
-        <nav className="flex items-center justify-end gap-5 py-2 text-sm">
+        <nav className="hidden lg:flex items-center justify-end gap-5 py-2 text-sm">
           <button
             className={cn(
               "flex items-center gap-1.5 rounded-md border px-3 py-1.5",
@@ -169,8 +170,96 @@ export function Header() {
             >
               {t.header.login}
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              className="lg:hidden flex items-center justify-center h-9 w-9 -mr-1.5"
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile menu panel */}
+        {mobileOpen && (
+          <nav className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-64px)] overflow-y-auto bg-white text-[#141414] shadow-lg">
+            <ul className="flex flex-col divide-y divide-[#e5e5e5] px-6">
+              {PRIMARY_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between py-3.5 text-base"
+                  >
+                    {link.label}
+                    {link.hasMenu && <ChevronDown className="h-4 w-4" />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="flex flex-col divide-y divide-[#e5e5e5] border-t border-[#e5e5e5] px-6">
+              <li>
+                <button
+                  onClick={() => {
+                    setLocale(locale === "en" ? "vi" : "en");
+                  }}
+                  className="flex w-full items-center gap-2 py-3.5 text-left text-base"
+                >
+                  <Globe className="h-4 w-4" />
+                  {t.languageSwitch.switchToLabel}
+                </button>
+              </li>
+              <li>
+                <button className="flex w-full items-center gap-2 py-3.5 text-left text-base">
+                  <Sparkles className="h-4 w-4" />
+                  {t.header.askMaersk}
+                </button>
+              </li>
+              <li>
+                <Link
+                  href="/subscriptions/shipment-notifications"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 py-3.5 text-base"
+                >
+                  <Bell className="h-4 w-4" />
+                  {t.header.notifications}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/support"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 py-3.5 text-base"
+                >
+                  <HelpCircle className="h-4 w-4" />
+                  {t.header.support}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/canh-bao-than-cui"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 py-3.5 text-base"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  {t.header.contactUs}
+                </Link>
+              </li>
+            </ul>
+            <div className="border-t border-[#e5e5e5] px-6 py-4">
+              <Link
+                href="https://accounts.maersk.com/ocean-maeu/auth/register"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1.5 rounded-md border border-[#d4d4d4] px-4 py-2 text-base"
+              >
+                <User className="h-4 w-4" />
+                {t.header.register}
+              </Link>
+            </div>
+          </nav>
+        )}
       </div>
     </header>
   );

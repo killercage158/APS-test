@@ -13,7 +13,7 @@ export function Hero() {
         sizes="100vw"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center px-6 md:px-8">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center pt-24 md:pt-0 px-6 md:px-8">
         <div className="max-w-[650px]">
           <h1 className="font-heading text-4xl md:text-[50px] font-light leading-tight md:leading-[56px] text-white">
             Quy định 30cm đang giữ hàng than củi của bạn
