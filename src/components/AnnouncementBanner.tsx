@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export function AnnouncementBanner() {
       </div>
       <Link
         href="/stay-ahead"
-        className="mt-4 inline-block rounded-[5px] bg-[#141414] px-4 py-[7px] text-base text-white hover:bg-[#2a2a2a]"
+        className="mt-4 inline-block rounded-[5px] bg-[#18488B] px-4 py-[7px] text-base text-white hover:bg-[#2E5EA1]"
       >
         {t.announcement.readUpdates}
       </Link>

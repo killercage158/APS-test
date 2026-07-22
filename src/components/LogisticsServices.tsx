@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -44,8 +44,8 @@ export function LogisticsServices() {
             className={cn(
               "whitespace-nowrap border-b-2 py-3 text-base transition-colors",
               active === startIndex
-                ? "border-[#42b0d5] text-[#141414]"
-                : "border-transparent text-[#6b6b6b] hover:text-[#141414]"
+                ? "border-[#D92429] text-[#18488B]"
+                : "border-transparent text-[#6b6b6b] hover:text-[#18488B]"
             )}
           >
             {t.logisticsServices.categories[i]}

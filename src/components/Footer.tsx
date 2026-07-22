@@ -1,7 +1,6 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { MaerskLogo } from "@/components/icons";
 import {
   FOOTER_COLUMN_1_HREFS,
   FOOTER_LOGISTICS_SERVICES_HREFS,
@@ -78,7 +77,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-t border-[#e5e5e5] pt-8">
           <div>
-            <MaerskLogo className="h-8 w-auto text-[#141414]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/brand/aps-logo-horizontal.png" alt="APS Group" className="h-10 w-auto" />
             <p className="mt-2 text-sm text-[#6b6b6b]">{t.footer.copyright}</p>
           </div>
 
@@ -108,7 +108,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#e5e5e5] pt-6">
+        <div className="mt-6 border-t border-[#e5e5e5] pt-6">
+          <Link
+            href="/canh-bao-than-cui"
+            className="inline-block text-sm text-[#141414] hover:underline"
+          >
+            Cảnh báo cho xưởng đóng hàng than củi
+          </Link>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#e5e5e5] pt-6">
           {legalLinks.map((link) => (
             <a
               key={link.href}

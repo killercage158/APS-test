@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -42,8 +42,8 @@ export function LatestInsights() {
             className={cn(
               "rounded-full border px-4 py-1.5 text-sm transition-colors",
               active === id
-                ? "border-[#141414] bg-[#141414] text-white"
-                : "border-[#d4d4d4] text-[#141414] hover:bg-neutral-50"
+                ? "border-[#18488B] bg-[#18488B] text-white"
+                : "border-[#d4d4d4] text-[#18488B] hover:bg-neutral-50"
             )}
           >
             {t.insights.categoryLabels[id]}

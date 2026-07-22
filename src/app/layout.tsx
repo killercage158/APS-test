@@ -45,7 +45,12 @@ export const metadata: Metadata = {
   description:
     "Move your cargo inland via road, rail, or barge – efficiently connecting ports to your inland destinations in 130+ countries.",
   icons: {
-    icon: "/seo/favicon.ico",
+    icon: [
+      { url: "/seo/aps-icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/seo/aps-icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/seo/aps-icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/seo/aps-icon-180.png",
   },
   manifest: "/seo/manifest.json",
   openGraph: {
@@ -56,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#003e5e",
+  themeColor: "#18488B",
 };
 
 export default function RootLayout({

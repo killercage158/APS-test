@@ -1,8 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MaerskLogo } from "@/components/icons";
 import { Sparkles, Globe, Bell, HelpCircle, MessageSquare, ChevronDown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
@@ -124,7 +123,7 @@ export function Header() {
             <HelpCircle className="h-4 w-4" />
             {t.header.support}
           </Link>
-          <Link href="/contact" className="flex items-center gap-1.5">
+          <Link href="/canh-bao-than-cui" className="flex items-center gap-1.5">
             <MessageSquare className="h-4 w-4" />
             {t.header.contactUs}
           </Link>
@@ -134,7 +133,8 @@ export function Header() {
         <div className="flex items-center justify-between border-t border-white/10 py-3">
           <div className="flex items-center gap-10">
             <Link href="/" aria-label="Go to homepage">
-              <MaerskLogo className="h-[38px] w-auto" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/brand/aps-logo-horizontal.png" alt="APS Group" className="h-[46px] w-auto" />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-7 text-base">
@@ -164,7 +164,7 @@ export function Header() {
                 "rounded-md px-4 py-1.5 text-base",
                 transparent
                   ? "border border-white/60"
-                  : "bg-[#42b0d5] text-[#141414]"
+                  : "bg-[#D92429] text-white"
               )}
             >
               {t.header.login}

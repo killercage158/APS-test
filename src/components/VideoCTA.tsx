@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -29,7 +29,7 @@ export function VideoCTA() {
       </h2>
       <p className="mt-4 mx-auto max-w-[700px] text-base text-[#141414] text-center">
         {t.videoCta.bodyPrefix}
-        <Link href="/why-maersk" className="text-[#42b0d5] underline">
+        <Link href="/why-maersk" className="text-[#D92429] underline">
           {t.videoCta.bodyLinkText}
         </Link>
         {t.videoCta.bodySuffix}
@@ -48,7 +48,7 @@ export function VideoCTA() {
         {!expanded && (
           <button
             onClick={handlePlay}
-            className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm text-[#141414] shadow-md hover:bg-neutral-100"
+            className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm text-[#18488B] shadow-md hover:bg-neutral-100"
           >
             <Play className="h-4 w-4" fill="currentColor" />
             1:00

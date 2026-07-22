@@ -1,20 +1,20 @@
 {
-  "short_name": "Maersk",
-  "name": "Maersk.com",
+  "short_name": "APS Group",
+  "name": "APS Group",
   "icons": [
     {
-      "src": "/seo/icon-192.png",
+      "src": "/seo/aps-icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/seo/icon-512.png",
+      "src": "/seo/aps-icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
   ],
   "start_url": "/",
-  "background_color": "#003e5e",
+  "background_color": "#18488B",
   "display": "standalone",
-  "theme_color": "#003e5e"
+  "theme_color": "#18488B"
 }

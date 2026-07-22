@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useTranslation } from "@/lib/use-translation";
@@ -28,7 +28,7 @@ export function ActionCards() {
               <p className="mt-2 text-base text-[#141414]">{card.body}</p>
               <Link
                 href={meta.href}
-                className="mt-4 inline-block rounded-[5px] bg-[#141414] px-4 py-[7px] text-base text-white hover:bg-[#2a2a2a]"
+                className="mt-4 inline-block rounded-[5px] bg-[#18488B] px-4 py-[7px] text-base text-white hover:bg-[#2E5EA1]"
               >
                 {card.linkText}
               </Link>

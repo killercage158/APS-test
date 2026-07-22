@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useTranslation } from "@/lib/use-translation";
@@ -24,7 +24,7 @@ export function PromoBanner({ id, href, image, imageAlt }: PromoBannerProps) {
           <p className="mt-4 max-w-[500px] text-base text-[#141414]">{content.body}</p>
           <Link
             href={href}
-            className="mt-6 inline-block rounded-[5px] bg-[#141414] px-4 py-[7px] text-base text-white hover:bg-[#2a2a2a]"
+            className="mt-6 inline-block rounded-[5px] bg-[#18488B] px-4 py-[7px] text-base text-white hover:bg-[#2E5EA1]"
           >
             {content.linkText}
           </Link>

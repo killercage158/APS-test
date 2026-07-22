@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { PinsIcon, CalendarIcon, OfficeIcon } from "@/components/icons";
@@ -27,8 +27,8 @@ export function ServiceWidget() {
               className={cn(
                 "flex items-center gap-2 border-b-2 py-4 text-base transition-colors",
                 isActive
-                  ? "border-[#42b0d5] text-[#141414]"
-                  : "border-transparent text-[#6b6b6b] hover:text-[#141414]"
+                  ? "border-[#D92429] text-[#18488B]"
+                  : "border-transparent text-[#6b6b6b] hover:text-[#18488B]"
               )}
             >
               <Icon className="h-5 w-5" />
@@ -52,7 +52,7 @@ export function ServiceWidget() {
           className={cn(
             "flex items-center justify-center gap-2 rounded-[5px] px-6 py-[10px] text-base transition-colors",
             value
-              ? "bg-[#141414] text-white hover:bg-[#2a2a2a]"
+              ? "bg-[#18488B] text-white hover:bg-[#2E5EA1]"
               : "bg-[#f5f5f5] text-[#a0a0a0] cursor-not-allowed"
           )}
         >

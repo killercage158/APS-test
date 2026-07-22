@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -37,12 +37,12 @@ export function LatestNews() {
           </p>
           <Link
             href="/news"
-            className="mt-4 inline-block rounded-[5px] border border-[#d4d4d4] px-4 py-[7px] text-base text-[#141414] hover:bg-neutral-50"
+            className="mt-4 inline-block rounded-[5px] border border-[#d4d4d4] px-4 py-[7px] text-base text-[#18488B] hover:bg-neutral-50"
           >
             {t.news.seeAll}
           </Link>
         </div>
-        <label className="flex items-center gap-2 rounded-[5px] border border-[#d4d4d4] px-4 py-2 text-base text-[#141414]">
+        <label className="flex items-center gap-2 rounded-[5px] border border-[#d4d4d4] px-4 py-2 text-base text-[#18488B]">
           <select className="bg-transparent outline-none" defaultValue={t.news.regions[0]}>
             {t.news.regions.map((r) => (
               <option key={r}>{r}</option>
