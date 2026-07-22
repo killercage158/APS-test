@@ -4,12 +4,14 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SERVICE_CARDS, SERVICE_CATEGORIES } from "@/data/logistics-services";
+import { SERVICE_CARDS, SERVICE_CATEGORY_START_INDEXES } from "@/data/logistics-services";
+import { useTranslation } from "@/lib/use-translation";
 
 const CARD_WIDTH = 298;
 const GAP = 24;
 
 export function LogisticsServices() {
+  const t = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -27,28 +29,26 @@ export function LogisticsServices() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 md:px-8 py-12">
-      <h2 className="font-heading text-3xl md:text-[40px] font-light text-[#141414]">
-        Logistics services and solutions
+      <h2 className="font-heading text-3xl md:text-[40px] font-light text-[#141414] text-center">
+        {t.logisticsServices.title}
       </h2>
-      <p className="mt-3 max-w-[700px] text-base text-[#141414]">
-        Regardless of your industry, your commodity, or your key markets,
-        Maersk offers global and local logistics solutions that enable small
-        and large businesses to grow.
+      <p className="mt-3 mx-auto max-w-[700px] text-base text-[#141414] text-center">
+        {t.logisticsServices.body}
       </p>
 
       <div className="mt-6 flex gap-6 border-b border-[#d4d4d4] overflow-x-auto">
-        {SERVICE_CATEGORIES.map((cat) => (
+        {SERVICE_CATEGORY_START_INDEXES.map((startIndex, i) => (
           <button
-            key={cat.label}
-            onClick={() => scrollToIndex(cat.startIndex)}
+            key={startIndex}
+            onClick={() => scrollToIndex(startIndex)}
             className={cn(
               "whitespace-nowrap border-b-2 py-3 text-base transition-colors",
-              active === cat.startIndex
+              active === startIndex
                 ? "border-[#42b0d5] text-[#141414]"
                 : "border-transparent text-[#6b6b6b] hover:text-[#141414]"
             )}
           >
-            {cat.label}
+            {t.logisticsServices.categories[i]}
           </button>
         ))}
       </div>
@@ -58,9 +58,9 @@ export function LogisticsServices() {
           ref={trackRef}
           className="flex gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
-          {SERVICE_CARDS.map((card) => (
+          {SERVICE_CARDS.map((card, i) => (
             <Link
-              key={card.title}
+              key={card.href}
               href={card.href}
               className="shrink-0 w-[298px] rounded-lg border border-[#e5e5e5] p-5 hover:shadow-md transition-shadow"
             >
@@ -70,8 +70,8 @@ export function LogisticsServices() {
                 alt=""
                 className="h-28 w-full object-contain"
               />
-              <h3 className="mt-3 text-base font-medium text-[#141414]">{card.title}</h3>
-              <p className="mt-1 text-sm text-[#6b6b6b]">{card.description}</p>
+              <h3 className="mt-3 text-base font-medium text-[#141414]">{t.logisticsServices.cards[i].title}</h3>
+              <p className="mt-1 text-sm text-[#6b6b6b]">{t.logisticsServices.cards[i].description}</p>
             </Link>
           ))}
         </div>

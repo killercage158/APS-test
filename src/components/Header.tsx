@@ -5,21 +5,27 @@ import Link from "next/link";
 import { MaerskLogo } from "@/components/icons";
 import { Sparkles, Globe, Bell, HelpCircle, MessageSquare, ChevronDown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const PRIMARY_LINKS = [
-  { label: "Prices", href: "/prices-and-quotes" },
-  { label: "Book", href: "/booking/new", hasMenu: true },
-  { label: "Schedules", href: "/schedules/" },
-  { label: "Tracking", href: "/tracking/" },
-  { label: "Manage", href: "/hub", hasMenu: true },
-  { label: "Services", href: "/logistics-solutions", hasMenu: true },
-  { label: "Company", href: "/about", hasMenu: true },
-];
+import { useLanguage } from "@/lib/language-context";
+import { useTranslation } from "@/lib/use-translation";
 
 export function Header() {
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const { locale, setLocale } = useLanguage();
+  const t = useTranslation();
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+
+  const PRIMARY_LINKS = [
+    { label: t.header.nav.prices, href: "/prices-and-quotes" },
+    { label: t.header.nav.book, href: "/booking/new", hasMenu: true },
+    { label: t.header.nav.schedules, href: "/schedules/" },
+    { label: t.header.nav.tracking, href: "/tracking/" },
+    { label: t.header.nav.manage, href: "/hub", hasMenu: true },
+    { label: t.header.nav.services, href: "/logistics-solutions", hasMenu: true },
+    { label: t.header.nav.company, href: "/about", hasMenu: true },
+  ];
 
   useEffect(() => {
     function onScroll() {
@@ -30,6 +36,16 @@ export function Header() {
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    function onClickOutside(e: MouseEvent) {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
   const transparent = atTop;
@@ -43,11 +59,17 @@ export function Header() {
     >
       <div
         className={cn(
-          "absolute inset-0 -bottom-px transition-colors duration-300",
-          transparent ? "bg-transparent" : "bg-white shadow-sm"
+          "absolute inset-0 -bottom-px transition-opacity duration-300",
+          transparent ? "opacity-100" : "opacity-0"
+        )}
+        style={{ background: "linear-gradient(rgb(40,40,40), rgba(40,40,40,0))" }}
+      />
+      <div
+        className={cn(
+          "absolute inset-0 -bottom-px bg-white shadow-sm transition-opacity duration-300",
+          transparent ? "opacity-0" : "opacity-100"
         )}
       />
-      {transparent && <div className="absolute inset-0 bg-[#141414]/75" />}
       <div
         className={cn(
           "relative mx-auto max-w-[1600px] px-6 md:px-8",
@@ -63,23 +85,48 @@ export function Header() {
             )}
           >
             <Sparkles className="h-4 w-4" />
-            Ask Maersk
+            {t.header.askMaersk}
           </button>
-          <button className="flex items-center gap-1.5">
-            <Globe className="h-4 w-4" />
-            EN
-          </button>
+
+          <div ref={langRef} className="relative">
+            <button
+              onClick={() => setLangOpen((v) => !v)}
+              className="flex items-center gap-1.5"
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+            >
+              <Globe className="h-4 w-4" />
+              {t.languageSwitch.current}
+            </button>
+            {langOpen && (
+              <div
+                role="listbox"
+                className="absolute right-0 top-full mt-2 min-w-[160px] rounded-md border border-[#d4d4d4] bg-white py-2 text-[#141414] shadow-lg"
+              >
+                <button
+                  onClick={() => {
+                    setLocale(locale === "en" ? "vi" : "en");
+                    setLangOpen(false);
+                  }}
+                  className="block w-full px-4 py-1.5 text-left text-sm hover:bg-neutral-50"
+                >
+                  {t.languageSwitch.switchToLabel}
+                </button>
+              </div>
+            )}
+          </div>
+
           <Link href="/subscriptions/shipment-notifications" className="flex items-center gap-1.5">
             <Bell className="h-4 w-4" />
-            Notifications
+            {t.header.notifications}
           </Link>
           <Link href="/support" className="flex items-center gap-1.5">
             <HelpCircle className="h-4 w-4" />
-            Support
+            {t.header.support}
           </Link>
           <Link href="/contact" className="flex items-center gap-1.5">
             <MessageSquare className="h-4 w-4" />
-            Contact Us
+            {t.header.contactUs}
           </Link>
         </nav>
 
@@ -109,7 +156,7 @@ export function Header() {
               )}
             >
               <User className="h-4 w-4" />
-              Register
+              {t.header.register}
             </Link>
             <Link
               href="/hub/"
@@ -120,7 +167,7 @@ export function Header() {
                   : "bg-[#42b0d5] text-[#141414]"
               )}
             >
-              Login
+              {t.header.login}
             </Link>
           </div>
         </div>

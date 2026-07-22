@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Be_Vietnam_Pro } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomBar } from "@/components/BottomBar";
+import { LanguageProvider } from "@/lib/language-context";
 import "./globals.css";
 
 const maerskText = localFont({
@@ -24,6 +26,16 @@ const maerskHeadline = localFont({
     { path: "./fonts/MaerskHeadline-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-maersk-headline",
+  display: "swap",
+});
+
+// The Maersk brand fonts above have no Vietnamese diacritic glyphs, which makes the
+// browser fall back to a system font per-character (mismatched shapes, shifted layout).
+// This font covers Vietnamese fully and is swapped in only when locale="vi" (see globals.css).
+const vietnamese = Be_Vietnam_Pro({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["vietnamese", "latin"],
+  variable: "--font-vietnamese",
   display: "swap",
 });
 
@@ -55,13 +67,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${maerskText.variable} ${maerskHeadline.variable} h-full antialiased`}
+      className={`${maerskText.variable} ${maerskHeadline.variable} ${vietnamese.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header />
-        {children}
-        <Footer />
-        <BottomBar />
+        <LanguageProvider>
+          <Header />
+          {children}
+          <Footer />
+          <BottomBar />
+        </LanguageProvider>
       </body>
     </html>
   );

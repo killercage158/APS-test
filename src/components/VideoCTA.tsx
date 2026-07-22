@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Play } from "lucide-react";
+import { useTranslation } from "@/lib/use-translation";
 
 export function VideoCTA() {
+  const t = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [expanded, setExpanded] = useState(false);
 
@@ -23,17 +25,14 @@ export function VideoCTA() {
   return (
     <div className="mx-auto max-w-[1324px] px-6 md:px-8 pb-9">
       <h2 className="font-heading text-3xl md:text-[40px] font-light leading-tight md:leading-[40px] text-[#141414] text-center">
-        Be ready for anything to go all the way
+        {t.videoCta.title}
       </h2>
       <p className="mt-4 mx-auto max-w-[700px] text-base text-[#141414] text-center">
-        Logistics can get messy fast. And just when you think you&apos;re done,
-        another challenge appears. With Maersk as your partner, you don&apos;t
-        have to face challenges alone. We bring clarity where complexity
-        builds. Whether it&apos;s one service or a complete solution, you{" "}
+        {t.videoCta.bodyPrefix}
         <Link href="/why-maersk" className="text-[#42b0d5] underline">
-          stay ready for what comes next
+          {t.videoCta.bodyLinkText}
         </Link>
-        .
+        {t.videoCta.bodySuffix}
       </p>
 
       <div className="relative mt-8 mx-auto max-w-[1024px] overflow-hidden rounded-xl">

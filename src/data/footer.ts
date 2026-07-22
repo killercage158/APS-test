@@ -1,91 +1,49 @@
-export interface FooterLink {
-  text: string;
-  href: string;
-}
-
-export interface FooterGroup {
-  heading: string;
-  links: FooterLink[];
-}
-
-export const FOOTER_COLUMN_1: FooterGroup[] = [
-  {
-    heading: "Plan & Book",
-    links: [
-      { text: "Prices", href: "/prices-and-quotes" },
-      { text: "Book", href: "/booking/new" },
-      { text: "Container Tracking", href: "/tracking/" },
-      { text: "Vessel Schedules", href: "/schedules/#vesselSchedules" },
-    ],
-  },
-  {
-    heading: "Help",
-    links: [
-      { text: "Local Offices & Information", href: "/local-information" },
-      { text: "Support", href: "/support" },
-      { text: "Contact Us", href: "/contact" },
-    ],
-  },
+export const FOOTER_COLUMN_1_HREFS: string[][] = [
+  ["/prices-and-quotes", "/booking/new", "/tracking/", "/schedules/#vesselSchedules"],
+  ["/local-information", "/support", "/contact"],
 ];
 
-export const FOOTER_LOGISTICS_SERVICES: FooterGroup = {
-  heading: "Logistics Services",
-  links: [
-    { text: "Ocean Transport", href: "/transportation-services/ocean-transport" },
-    { text: "Maersk Customs Services", href: "/supply-chain-logistics/customs-services" },
-    { text: "Inland Transport", href: "/transportation-services/inland-services" },
-    { text: "Lead Logistics", href: "/supply-chain-logistics/lead-logistics" },
-    { text: "Warehousing", href: "/supply-chain-logistics/warehousing-and-distribution" },
-    { text: "Air Freight", href: "/transportation-services/air-freight" },
-    { text: "E-Commerce Logistics", href: "/supply-chain-logistics/e-commerce-logistics" },
-    { text: "Less-than-Container Load (LCL)", href: "/transportation-services/lcl" },
-    { text: "Cold Chain Logistics", href: "/supply-chain-logistics/cold-chain-logistics" },
-    { text: "Maersk Project Logistics", href: "/supply-chain-logistics/project-logistics" },
-    { text: "Depot", href: "/supply-chain-logistics/depot" },
-    { text: "Cold Storage", href: "/supply-chain-logistics/cold-chain-logistics/cold-storage" },
-    { text: "Maersk Ground Freight Transport", href: "/transportation-services/inland-services/ground-freight" },
-    { text: "Decarbonising Logistics", href: "/sustainability/our-solutions" },
-    { text: "Value Protect", href: "/transportation-services/value-protect" },
-    { text: "View all", href: "/logistics-solutions" },
-  ],
-};
-
-export const FOOTER_COLUMN_3: FooterGroup[] = [
-  {
-    heading: "Resources",
-    links: [
-      { text: "News & Advisories", href: "/news" },
-      { text: "Industry Sectors", href: "/industry-sectors" },
-      { text: "Insights", href: "/insights" },
-      { text: "Logistics Explained", href: "/logistics-explained" },
-    ],
-  },
-  {
-    heading: "Quick Links",
-    links: [
-      { text: "MyFinance", href: "/digital-services/myfinance" },
-      { text: "Maersk App", href: "/digital-services/maersk-app" },
-      { text: "Data Integrations", href: "/digital-services/data-integrations" },
-      { text: "Captain Peter", href: "/digital-services/captain-peter" },
-      { text: "Emissions Studio", href: "/digital-services/emissions-studio" },
-    ],
-  },
+export const FOOTER_LOGISTICS_SERVICES_HREFS: string[] = [
+  "/transportation-services/ocean-transport",
+  "/supply-chain-logistics/customs-services",
+  "/transportation-services/inland-services",
+  "/supply-chain-logistics/lead-logistics",
+  "/supply-chain-logistics/warehousing-and-distribution",
+  "/transportation-services/air-freight",
+  "/supply-chain-logistics/e-commerce-logistics",
+  "/transportation-services/lcl",
+  "/supply-chain-logistics/cold-chain-logistics",
+  "/supply-chain-logistics/project-logistics",
+  "/supply-chain-logistics/depot",
+  "/supply-chain-logistics/cold-chain-logistics/cold-storage",
+  "/transportation-services/inland-services/ground-freight",
+  "/sustainability/our-solutions",
+  "/transportation-services/value-protect",
+  "/logistics-solutions",
 ];
 
-export const FOOTER_ABOUT: FooterGroup = {
-  heading: "About",
-  links: [
-    { text: "Careers", href: "/careers" },
-    { text: "About Us", href: "/about" },
-    { text: "Investors", href: "https://investor.maersk.com/" },
-    { text: "Procurement", href: "/procurement" },
-    { text: "Container Sales", href: "https://maerskcontainersales.com" },
-    { text: "Press", href: "/press" },
-    { text: "Sustainability", href: "/sustainability" },
-    { text: "Accessibility", href: "/about/accessibility" },
-    { text: "Maersk Growth", href: "/growth" },
+export const FOOTER_COLUMN_3_HREFS: string[][] = [
+  ["/news", "/industry-sectors", "/insights", "/logistics-explained"],
+  [
+    "/digital-services/myfinance",
+    "/digital-services/maersk-app",
+    "/digital-services/data-integrations",
+    "/digital-services/captain-peter",
+    "/digital-services/emissions-studio",
   ],
-};
+];
+
+export const FOOTER_ABOUT_HREFS: string[] = [
+  "/careers",
+  "/about",
+  "https://investor.maersk.com/",
+  "/procurement",
+  "https://maerskcontainersales.com",
+  "/press",
+  "/sustainability",
+  "/about/accessibility",
+  "/growth",
+];
 
 export const SOCIAL_LINKS = [
   { text: "LinkedIn", href: "https://www.linkedin.com/company/maersk-group/" },
@@ -95,12 +53,12 @@ export const SOCIAL_LINKS = [
   { text: "Instagram", href: "https://www.instagram.com/maersk_official/" },
 ];
 
-export const LEGAL_LINKS: FooterLink[] = [
-  { text: "Terms & conditions", href: "https://terms.maersk.com/" },
-  { text: "Whistleblower", href: "/whistleblower" },
-  { text: "Data Privacy Notification", href: "https://terms.maersk.com/privacy" },
-  { text: "Cookie policy", href: "https://terms.maersk.com/cookies" },
-  { text: "Cookie preferences", href: "/cookie-policy" },
-  { text: "Brand protection", href: "/brand-protection" },
-  { text: "Unsolicited Submissions Policy", href: "https://terms.maersk.com/unsolicited-submissions-policy" },
+export const LEGAL_LINK_HREFS: string[] = [
+  "https://terms.maersk.com/",
+  "/whistleblower",
+  "https://terms.maersk.com/privacy",
+  "https://terms.maersk.com/cookies",
+  "/cookie-policy",
+  "/brand-protection",
+  "https://terms.maersk.com/unsolicited-submissions-policy",
 ];

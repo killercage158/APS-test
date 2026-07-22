@@ -19,17 +19,13 @@ export default function Home() {
       <VideoCTA />
       <LogisticsServices />
       <PromoBanner
-        title="The Maersk East-West Network"
-        body="With our East-West Network we are setting a new standard for reliability and service quality by reducing port calls on our mainliners, an extensive shuttle network and strategically located hubs delivering world class productivity."
-        linkText="Explore our Network"
+        id="eastWest"
         href="/east-west-network"
         image="/images/promo/east-west-network.jpg"
         imageAlt="The Maersk East-West Network"
       />
       <PromoBanner
-        title="The Logistics Trend Map"
-        body="When navigating the evolving world of logistics, knowing and acting on the top trends will help you go all the way."
-        linkText="Discover new trends"
+        id="trendMap"
         href="/insights/logistics-trend-map"
         image="/images/promo/trend-map-banner.jpg"
         imageAlt="The Logistics Trend Map"

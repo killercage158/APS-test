@@ -4,29 +4,26 @@ import { useState } from "react";
 import { PinsIcon, CalendarIcon, OfficeIcon } from "@/components/icons";
 import { MapPin, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/use-translation";
 
-const TABS = [
-  { id: "tracking", label: "Tracking", icon: PinsIcon, placeholder: "B/L, container number or parcel" },
-  { id: "schedules", label: "Schedules", icon: CalendarIcon, placeholder: "Origin or destination port" },
-  { id: "offices", label: "Offices", icon: OfficeIcon, placeholder: "Country or city" },
-] as const;
+const TAB_IDS = ["tracking", "schedules", "offices"] as const;
+const TAB_ICONS = { tracking: PinsIcon, schedules: CalendarIcon, offices: OfficeIcon };
 
 export function ServiceWidget() {
-  const [active, setActive] = useState<(typeof TABS)[number]["id"]>("tracking");
+  const t = useTranslation();
+  const [active, setActive] = useState<(typeof TAB_IDS)[number]>("tracking");
   const [value, setValue] = useState("");
-
-  const activeTab = TABS.find((t) => t.id === active)!;
 
   return (
     <div className="relative z-20 mx-auto -mt-28 md:-mt-32 max-w-[1150px] rounded-2xl bg-white px-6 md:px-8 pt-2 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
       <div className="flex gap-6 border-b border-[#d4d4d4]">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = tab.id === active;
+        {TAB_IDS.map((id) => {
+          const Icon = TAB_ICONS[id];
+          const isActive = id === active;
           return (
             <button
-              key={tab.id}
-              onClick={() => setActive(tab.id)}
+              key={id}
+              onClick={() => setActive(id)}
               className={cn(
                 "flex items-center gap-2 border-b-2 py-4 text-base transition-colors",
                 isActive
@@ -35,7 +32,7 @@ export function ServiceWidget() {
               )}
             >
               <Icon className="h-5 w-5" />
-              {tab.label}
+              {t.serviceWidget.tabs[id]}
             </button>
           );
         })}
@@ -46,7 +43,7 @@ export function ServiceWidget() {
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={activeTab.placeholder}
+            placeholder={t.serviceWidget.placeholders[active]}
             className="w-full text-base outline-none placeholder:text-[#6b6b6b]"
           />
         </div>
@@ -59,7 +56,7 @@ export function ServiceWidget() {
               : "bg-[#f5f5f5] text-[#a0a0a0] cursor-not-allowed"
           )}
         >
-          Track
+          {t.serviceWidget.track}
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>

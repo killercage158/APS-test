@@ -130,3 +130,11 @@
     @apply font-sans;
   }
 }
+
+/* The Maersk brand fonts have no Vietnamese glyphs, which causes per-character
+   fallback (mismatched shapes, shifted widths/layout). Force a single font that
+   fully covers Vietnamese instead, only while that locale is active. */
+html[data-locale="vi"] {
+  --font-maersk-text: var(--font-vietnamese);
+  --font-maersk-headline: var(--font-vietnamese);
+}
